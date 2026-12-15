@@ -415,6 +415,24 @@ def test_git_file_path_uses_forward_slashes(pytester):
     assert "\\" not in location["file"]
 
 
+def test_git_root_defaults_to_cwd_without_git(pytester, monkeypatch):
+    monkeypatch.delenv("FLAKINESS_GIT_ROOT", raising=False)
+    monkeypatch.setenv("FLAKINESS_COMMIT_ID", "deadbeef")
+    monkeypatch.setenv("PATH", "")
+    pytester.mkdir("tests")
+    pytester.makepyfile(**{"tests/test_file": "def test_dummy(): pass"})
+    result = pytester.runpytest_subprocess(
+        "--flakiness-disable-upload",
+        "--flakiness-output-dir=out",
+        "--rootdir=tests",
+        "tests",
+    )
+    result.assert_outcomes(passed=1)
+    report = json.loads((pytester.path / "out" / "report.json").read_text())
+    assert report["commitId"] == "deadbeef"
+    assert report["tests"][0]["location"]["file"] == "tests/test_file.py"
+
+
 def test_title_from_cli_option(pytester):
     """Test that --flakiness-title sets the title in the report."""
     json = generate_json(

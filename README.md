@@ -160,7 +160,9 @@ Each option can be set via a command-line flag, an environment variable, or an i
 | `--flakiness-endpoint` | `FLAKINESS_ENDPOINT` | `flakiness_endpoint` | Flakiness.io service endpoint. Defaults to `https://flakiness.io` |
 | `--flakiness-disable-upload` | `FLAKINESS_DISABLE_UPLOAD` | `flakiness_disable_upload` | Disable uploading the report to Flakiness.io. The JSON report is still written to the output directory |
 | `--flakiness-commit-id` | `FLAKINESS_COMMIT_ID` | `flakiness_commit_id` | Commit ID of the repository under test. Defaults to the current git commit |
-| `--flakiness-git-root` | `FLAKINESS_GIT_ROOT` | `flakiness_git_root` | Root directory used to normalize all paths. Defaults to the git repository root |
+| `--flakiness-git-root` | `FLAKINESS_GIT_ROOT` | `flakiness_git_root` | Root for relative paths. Defaults to the Git repository root or, if unavailable, the current working directory |
+
+Without a Git checkout, set `FLAKINESS_COMMIT_ID` and run pytest from the project root. If you run pytest from a subdirectory, set `FLAKINESS_GIT_ROOT` to the project root to keep test paths consistent.
 
 ### Ini File Configuration
 
