@@ -32,6 +32,7 @@ from .flakiness_report import (
     TestStatus,
     RunAttempt,
     Environment,
+    SystemData,
     Location,
     STDIOEntry,
 )
@@ -320,11 +321,7 @@ class Reporter:
         # 1. Build Environment
         environment: Environment = {
             "name": "pytest",
-            "systemData": {
-                "osName": platform.system(),
-                "osVersion": platform.release(),
-                "osArch": platform.machine(),
-            },
+            "systemData": get_system_data(),
             "metadata": create_user_data(),
         }
 
@@ -425,6 +422,22 @@ def create_user_data() -> Dict[str, Any]:
             clean_key = key[len(prefix) :].lower()
             user_data[clean_key] = value
     return user_data
+
+
+def get_system_data() -> SystemData:
+    name = platform.system()
+    arch = platform.machine()
+    if name == "Linux":
+        try:
+            release = platform.freedesktop_os_release()
+            data = SystemData(osName=release["NAME"], osArch=arch)
+            if version := release.get("VERSION_ID"):
+                data["osVersion"] = version
+            return data
+        except (OSError, UnicodeDecodeError):
+            pass
+
+    return SystemData(osName=name, osVersion=platform.release(), osArch=arch)
 
 
 def detect_ci_run_url() -> str | None:
