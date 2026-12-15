@@ -195,6 +195,15 @@ flakiness_disable_upload = "false"
 
 > **Note:** The access token is intentionally **not** available as an ini option — keep secrets out of version-controlled config files and pass `--flakiness-access-token` or `FLAKINESS_ACCESS_TOKEN` instead.
 
+### Operating System
+
+On Linux, the reporter reads `NAME` and `VERSION_ID` from `/etc/os-release` or `/usr/lib/os-release`.
+In Docker these describe the container image. Distributions without a `VERSION_ID` report just their name.
+If neither file is readable, the reporter falls back to `Linux` and the kernel release.
+
+Earlier versions reported `Linux` and the kernel release for all distributions. The change in OS name
+can start a new test history when you upgrade.
+
 ### Custom Environment Data
 
 You can add custom metadata to your test runs using `FK_ENV_*` environment variables. These might be handy
