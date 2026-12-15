@@ -113,6 +113,15 @@ steps:
     run: pytest
 ```
 
+> [!TIP]
+> **Pull requests from forks** don't receive an OIDC token. To upload their reports, turn on **Allow uploads from forks** in the project's **Access** settings and add [`flakiness/authenticate-fork-prs`](https://github.com/flakiness/authenticate-fork-prs) before running pytest. It sets `FLAKINESS_ACCESS_TOKEN` for subsequent steps on fork PRs. Pushes and same-repository PRs keep using OIDC.
+>
+> ```yaml
+> - uses: flakiness/authenticate-fork-prs@v1
+>   with:
+>     flakiness-project: my-org/my-project
+> ```
+
 ### GitLab CI/CD
 
 When running in GitLab CI/CD, the reporter can authenticate using a GitLab ID token — no access token needed.
