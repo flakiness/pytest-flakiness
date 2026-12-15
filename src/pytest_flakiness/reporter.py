@@ -414,9 +414,7 @@ class Reporter:
 
 
 def create_user_data() -> Dict[str, Any]:
-    user_data: Dict[str, Any] = {
-        "python_version": platform.python_version(),
-    }
+    user_data: Dict[str, Any] = {}
 
     prefix = "FK_ENV_"
     for key, value in os.environ.items():
