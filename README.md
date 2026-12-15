@@ -205,7 +205,17 @@ export FK_ENV_GPU_TYPE="H100"
 export FK_ENV_DEPLOYMENT="staging"
 ```
 
-The `FK_ENV_` prefix is removed and keys are lowercased, e.g. `FK_ENV_DEPLOYMENT` becomes `deployment`, and `FK_ENV_GPU_TYPE` becomses `gpu_type`.
+The `FK_ENV_` prefix is removed and keys are lowercased, e.g. `FK_ENV_DEPLOYMENT` becomes `deployment`, and `FK_ENV_GPU_TYPE` becomes `gpu_type`.
+
+The report records the Python implementation in `runtime.name` and the full Python version in `runtime.version`.
+Earlier releases also added `python_version` to environment metadata. Removing that key can start a new history
+when you upgrade. If you rely on the old metadata key, set it explicitly before running pytest.
+
+```bash
+export FK_ENV_PYTHON_VERSION="$(python -c 'import platform; print(platform.python_version())')"
+```
+
+This keeps separate histories for each Python patch version.
 
 ### Local Development
 

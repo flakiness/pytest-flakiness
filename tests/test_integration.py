@@ -1,4 +1,5 @@
 import json
+import platform
 from pathlib import Path
 from pytest_flakiness.flakiness_report import FlakinessReport, FKTest
 from pytest_flakiness.options import resolve
@@ -367,6 +368,7 @@ def test_stdout_captured(pytester):
 
 def test_fk_env_variables_propagated(pytester, monkeypatch):
     """Test that FK_ENV_* environment variables are propagated to metadata."""
+    monkeypatch.delenv("FK_ENV_PYTHON_VERSION", raising=False)
     # Set FK_ENV_* variables
     monkeypatch.setenv("FK_ENV_BUILD_ID", "12345")
     monkeypatch.setenv("FK_ENV_BRANCH", "main")
@@ -393,8 +395,21 @@ def test_fk_env_variables_propagated(pytester, monkeypatch):
     assert user_data.get("branch") == "main"
     assert user_data.get("ci_runner") == "github-actions"
 
-    # Assert python_version is also included
-    assert "python_version" in user_data
+    assert "python_version" not in user_data
+    assert json.get("runtime") == {
+        "name": platform.python_implementation().lower(),
+        "version": platform.python_version(),
+    }
+
+
+def test_explicit_python_version_metadata(pytester, monkeypatch):
+    monkeypatch.setenv("FK_ENV_PYTHON_VERSION", "custom")
+    report = generate_json(pytester, "def test_dummy(): pass")
+    assert (
+        report["environments"][0].get("metadata", {}).get("python_version") == "custom"
+    )
+    assert "runtime" in report
+    assert report["runtime"]["version"] == platform.python_version()
 
 
 def test_git_file_path_uses_forward_slashes(pytester):
