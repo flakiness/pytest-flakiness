@@ -64,8 +64,8 @@ _OPTIONS: List[Option] = [
         dest="flakiness_git_root",
         flag="--flakiness-git-root",
         env="FLAKINESS_GIT_ROOT",
-        default=get_git_root,
-        help="The root directory to normalize all paths. Defaults to git repository root.",
+        default=lambda: get_git_root() or os.getcwd(),
+        help="Root for relative paths. Defaults to the Git repository root or, if unavailable, the current working directory.",
     ),
     Option(
         dest="flakiness_title",
