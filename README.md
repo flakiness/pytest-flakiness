@@ -205,7 +205,7 @@ export FK_ENV_GPU_TYPE="H100"
 export FK_ENV_DEPLOYMENT="staging"
 ```
 
-The `FK_ENV_` prefix is removed and keys are lowercased, e.g. `FK_ENV_DEPLOYMENT` becomes `deployment`, and `FK_ENV_GPU_TYPE` becomses `gpu_type`.
+The `FK_ENV_` prefix is removed and keys are lowercased, e.g. `FK_ENV_DEPLOYMENT` becomes `deployment`, and `FK_ENV_GPU_TYPE` becomes `gpu_type`.
 
 ### Local Development
 

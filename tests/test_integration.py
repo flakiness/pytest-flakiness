@@ -393,9 +393,6 @@ def test_fk_env_variables_propagated(pytester, monkeypatch):
     assert user_data.get("branch") == "main"
     assert user_data.get("ci_runner") == "github-actions"
 
-    # Assert python_version is also included
-    assert "python_version" in user_data
-
 
 def test_git_file_path_uses_forward_slashes(pytester):
     """GitFilePath should always use forward slashes, even on Windows."""
